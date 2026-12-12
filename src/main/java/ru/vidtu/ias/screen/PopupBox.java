@@ -66,9 +66,11 @@ final class PopupBox extends EditBox {
     }
 
     @Override
-    //? if >=26.1 {
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    //?} else
+    //? if >=26.4 {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    //?} elif >=26.1 {
+    /*public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    *///?} else
     /*public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float delta) {*/
         // Render background.
         int x = this.getX();
@@ -82,9 +84,11 @@ final class PopupBox extends EditBox {
         graphics.fill(x + width - 1, y + 1, x + width, y + height - 1, 0xFF_FF_FF_FF);
 
         // Render other.
-        //? if >=26.1 {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
-        //?} else
+        //? if >=26.4 {
+        super.extractWidgetRenderState(graphics);
+        //?} elif >=26.1 {
+        /*super.extractWidgetRenderState(graphics, mouseX, mouseY, delta);
+        *///?} else
         /*super.renderWidget(graphics, mouseX, mouseY, delta);*/
     }
 

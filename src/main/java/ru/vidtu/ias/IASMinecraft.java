@@ -362,9 +362,11 @@ public final class IASMinecraft {
 
             // Create various services.
             //? if >=1.21.10 {
-            //? if >=26.3 {
-            MinecraftServicesDiscoveryService service = MinecraftServicesDiscoveryService.create(minecraft.getProxy(), online);
-            //?} else
+            //? if >=26.4 {
+            MinecraftServicesDiscoveryService service = MinecraftServicesDiscoveryService.create(minecraft.getProxy(), online, net.minecraft.SharedConstants.getCurrentVersion().id());
+            //? } elif >=26.3 {
+            /*MinecraftServicesDiscoveryService service = MinecraftServicesDiscoveryService.create(minecraft.getProxy(), online);
+            *///?} else
             /*YggdrasilAuthenticationService service = online ? new YggdrasilAuthenticationService(minecraft.getProxy()) : YggdrasilAuthenticationService.createOffline(minecraft.getProxy());*/
             Services services = Services.create(service, minecraft.gameDirectory);
             CompletableFuture<ProfileResult> profile = CompletableFuture.completedFuture(online ? services.sessionService().fetchProfile(data.uuid(), true) : null);

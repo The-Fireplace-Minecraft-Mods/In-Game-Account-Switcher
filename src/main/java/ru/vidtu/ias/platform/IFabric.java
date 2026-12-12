@@ -89,9 +89,11 @@ public final class IFabric implements ClientModInitializer {
             /*IASMinecraft.onInit(client, screen, Screens.getButtons(screen)::add);*/
             if (screen instanceof TitleScreen || screen instanceof JoinMultiplayerScreen) {
                 Font font = client.font;
-                //? if >=26.1 {
-                ScreenEvents.afterExtract(screen).register((scr, graphics, mouseX, mouseY, delta) -> IASMinecraft.onDraw(scr, font, graphics));
-                //?} else
+                //? if >=26.4 {
+                ScreenEvents.afterExtract(screen).register((scr, graphics) -> IASMinecraft.onDraw(scr, font, graphics));
+                //? elif >=26.1 {
+                /*ScreenEvents.afterExtract(screen).register((scr, graphics, mouseX, mouseY, delta) -> IASMinecraft.onDraw(scr, font, graphics));
+                *///?} else
                 /*ScreenEvents.afterRender(screen).register((scr, graphics, mouseX, mouseY, delta) -> IASMinecraft.onDraw(scr, font, graphics));*/
             }
         });

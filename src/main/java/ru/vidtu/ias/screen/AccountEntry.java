@@ -31,7 +31,11 @@ import net.minecraft.client.gui.components.PlayerFaceExtractor;
 //?} else
 /*import net.minecraft.client.gui.components.PlayerFaceRenderer;*/
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
+//? if >=26.4 {
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -130,14 +134,20 @@ final class AccountEntry extends ObjectSelectionList.Entry<AccountEntry> {
     }
 
     @Override
-    //? if >=26.1 {
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
-    //?} elif >=1.21.10 {
+    //? if >=26.4 {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+    //? } elif >=26.1 {
+    /*public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float delta) {
+    *///?} elif >=1.21.10 {
     /*public void renderContent(GuiGraphics graphics, int mouseX, int mouseY, boolean hovered, float delta) {
     *///?} else {
     /*public void render(GuiGraphics graphics, int index, int y, int x, int width, int height, int mouseX, int mouseY, boolean hovered, float delta) {*/
     //?}
         // Render tooltip.
+        //? if >=26.4 {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        //? }
         if (hovered) {
             if ((System.nanoTime() - this.lastFree) >= 500_000_000L) {
                 graphics.setTooltipForNextFrame(this.tooltip, mouseX, mouseY);
@@ -183,7 +193,11 @@ final class AccountEntry extends ObjectSelectionList.Entry<AccountEntry> {
         // Render warning if insecure.
         if (this.account.insecure()) {
             boolean warning = (System.nanoTime() / 1_000_000_000L) % 2L == 0;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, warning ? WARNING.enabled() : WARNING.enabledFocused(), x - 6, y - 1, 2, 10);
+            //? if >= 26.4 {
+            graphics.blitSprite(GuiPipeline.TEXTURED, warning ? WARNING.enabled() : WARNING.enabledFocused(), x - 6, y - 1, 2, 10);
+            //?} else {
+            /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, warning ? WARNING.enabled() : WARNING.enabledFocused(), x - 6, y - 1, 2, 10);
+            *///?}
             if (mouseX >= x - 10 && mouseX <= x && mouseY >= y && mouseY <= y + height) {
                 graphics.setTooltipForNextFrame(Component.translatable("ias.accounts.tip.insecure"), mouseX, mouseY);
             }
@@ -204,7 +218,11 @@ final class AccountEntry extends ObjectSelectionList.Entry<AccountEntry> {
             } else {
                 upTexture = UP.enabled();
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, upTexture, upX, y, 11, 7);
+            //? if >=26.4 {
+            graphics.blitSprite(GuiPipeline.TEXTURED, upTexture, upX, y, 11, 7);
+            //?} else {
+            /*graphics.blitSprite(RenderPipelines.TEXTURED, upTexture, upX, y, 11, 7);
+            *///?}
 
             // Render down widget.
             //? if >=1.21.11 {
@@ -219,7 +237,11 @@ final class AccountEntry extends ObjectSelectionList.Entry<AccountEntry> {
             } else {
                 downTexture = DOWN.enabled();
             }
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, downTexture, downX, y, 11, 7);
+            //? if >=26.4 {
+            graphics.blitSprite(GuiPipeline.TEXTURED, downTexture, downX, y, 11, 7);
+            //?} else {
+            /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, downTexture, downX, y, 11, 7);
+            *///?}
         }
     }
 

@@ -202,18 +202,22 @@ final class LoginPopupScreen extends Screen implements LoginHandler {
 
     @SuppressWarnings("NonPrivateFieldAccessedInSynchronizedContext") // <- Supertype.
     @Override
-    //? if >=26.1 {
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    //?} else
+    //? if >=26.4 {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+    //?} elif >=26.1 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    *///?} else
     /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {*/
         // Bruh.
         assert this.minecraft != null;
         Matrix3x2fStack pose = graphics.pose();
 
         // Render background and widgets.
-        //? if >=26.1 {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
-        //?} else
+        //? if >=26.4 {
+        super.extractRenderState(graphics);
+        //?} elif >=26.1 {
+        /*super.extractRenderState(graphics, mouseX, mouseY, delta);
+        *///?} else
         /*super.render(graphics, mouseX, mouseY, delta);*/
 
         // Render the title.
@@ -265,6 +269,9 @@ final class LoginPopupScreen extends Screen implements LoginHandler {
                 float opacityFloat;
                 int opacityMask;
                 if (this.error < 1.0F) {
+                    //? if >=26.4 {
+                    float delta = graphics.deltaTracker().getRealtimeDeltaTicks();
+                    //?}
                     this.error = Math.min(this.error + delta * 0.1F, 1.0F);
                     opacityFloat = (this.error * this.error * this.error * this.error);
                     int opacity = Math.max(9, (int) (opacityFloat * 255.0F));
@@ -300,9 +307,11 @@ final class LoginPopupScreen extends Screen implements LoginHandler {
     }
 
     @Override
-    //? if >=26.1 {
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    //?} else
+    //? if >=26.4 {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+    //?} elif >=26.1 {
+    /*public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    *.///?} else
     /*public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {*/
         // Bruh.
         assert this.minecraft != null;
@@ -310,18 +319,22 @@ final class LoginPopupScreen extends Screen implements LoginHandler {
         // Render transparent background if parent exists.
         if (this.parent != null) {
             // Render gradient.
-            //? if >=26.1 {
-            this.parent.extractRenderStateWithTooltipAndSubtitles(graphics, 0, 0, delta);
-            //?} elif >= 1.21.10 {
+            //? if >=26.4 {
+            graphics.extractWithoutMouse(() -> this.parent.extractRenderStateWithTooltipAndSubtitles(graphics));
+            //?} elif >=26.1 {
+            /*this.parent.extractRenderStateWithTooltipAndSubtitles(graphics, 0, 0, delta);
+            *///?} elif >= 1.21.10 {
             /*this.parent.renderWithTooltipAndSubtitles(graphics, 0, 0, delta);
             *///?} else
             /*this.parent.renderWithTooltip(graphics, 0, 0, delta);*/
             graphics.nextStratum();
             graphics.fill(0, 0, this.width, this.height, 0x80_00_00_00);
         } else {
-            //? if >=26.1 {
-            super.extractBackground(graphics, mouseX, mouseY, delta);
-            //?} else
+            //? if >=26.4 {
+            super.extractBackground(graphics);
+            //? } elif >=26.1 {
+            /*super.extractBackground(graphics, mouseX, mouseY, delta);
+            *///?} else
             /*super.renderBackground(graphics, mouseX, mouseY, delta);*/
         }
 

@@ -412,10 +412,6 @@ public final class ConfigScreen extends Screen {
                 .selected(IASConfig.unexpectedPigs)
                 .onValueChange((cb, value) -> {
                     IASConfig.unexpectedPigs = value;
-                    //? if >=26.1 {
-                    this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(value ? SoundEvents.PIG_AMBIENT_BABY : SoundEvents.PIG_DEATH_BABY, 1.0F));
-                    //?} else
-                    /*this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(value ? SoundEvents.PIG_AMBIENT : SoundEvents.PIG_DEATH, 1.0F));*/
                 })
                 .tooltip(Tooltip.create(Component.translatable("ias.config.unexpectedPigs.tip")))
                 .build();
@@ -471,13 +467,17 @@ public final class ConfigScreen extends Screen {
 
     @Override
     //? if >=26.1 {
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    //?} else
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+    //? } elif >=26.4 {
+    /*public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    *///?} else
     /*public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {*/
         // Render background and widgets.
-        //? if >=26.1 {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
-        //?} else
+        //? if >=26.4 {
+        super.extractRenderState(graphics);
+        //?} elif >=26.1 {
+        /*super.extractRenderState(graphics, mouseX, mouseY, delta);
+        *///?} else
         /*super.render(graphics, mouseX, mouseY, delta);*/
 
         // Render title.
@@ -491,6 +491,10 @@ public final class ConfigScreen extends Screen {
         if (this.minecraft.hasAltDown()) {
         //?} else
         /*if (Screen.hasAltDown()) {*/
+            //? if >=26.4 {
+            int mouseX = graphics.mouseX();
+            int mouseY = graphics.mouseY();
+            //?}
             graphics.setTooltipForNextFrame(this.font, Component.translatable("ias.config.mousePos", mouseX, mouseY), mouseX, mouseY);
         }
     }
