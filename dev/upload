@@ -73,8 +73,8 @@
 # Any POSIX shell should work, no bash-isms used (intentionally). The script
 # should be system-agnostic, but was tested with MinGW (Windows) and Debian.
 
-# Fail on error, fail on unbound variable, pipefail mode.
-set -euo pipefail
+# Fail on error, fail on unbound variable.
+set -eu
 
 # This function downloads and opens the Chromium browser (yes, you read
 # that right), in case CurseForge's API(!!!) endpoint returns a Cloudflare
@@ -192,7 +192,7 @@ echo "NOTE: Version: ${UPLOAD_VERSION}"
 # Create a display name.
 UPLOAD_NAME="IAS ${UPLOAD_VERSION}"
 UPLOAD_NAME_JSON=$(echo "${UPLOAD_NAME}" | jq --raw-input --compact-output)
-echo "NOTE: Name: ${UPLOAD_VERSION}"
+echo "NOTE: Name: ${UPLOAD_NAME}"
 
 # Guess version type.
 echo 'Guessing the version type...'
@@ -238,6 +238,7 @@ echo 'Found all needed JAR files.'
 # Source the '.env' file.
 if [ -f '.env' ]; then
     echo "Sourcing '.env'..."
+    # shellcheck source=/dev/null
     . ./.env
     echo "Sourced '.env'."
 else
@@ -350,7 +351,7 @@ if [ -z "${UPLOAD_MODRINTH_SKIP:-}" ]; then
         UPLOAD_MODRINTH_NAME="IAS ${UPLOAD_MODRINTH_VERSION}"
         UPLOAD_MODRINTH_NAME_JSON=$(echo "${UPLOAD_MODRINTH_NAME}" | jq --raw-input --compact-output)
         UPLOAD_MODRINTH_GAME_VERSIONS_JSON="[$(echo "${UPLOAD_MC}" | jq --raw-input --compact-output)]"
-        if [ "${UPLOAD_TYPE}" == 'fabric' ]; then
+        if [ "${UPLOAD_TYPE}" = 'fabric' ]; then
             UPLOAD_MODRINTH_LOADERS_JSON='["fabric","quilt"]'
             UPLOAD_MODRINTH_DEPENDENCIES_JSON='[{"project_id":"P7dR8mSH","dependency_type":"required"},{"project_id":"mOgUt4GM","dependency_type":"optional"}]'
         else
