@@ -83,6 +83,10 @@ if (mcp <= "1.21.5") {
     sourceSets["main"].java.srcDir(rootDir.resolve("src/_legacy/${mcv}/root"))
     sourceSets["main"].java.srcDir(rootDir.resolve("src/_legacy/${mcv}/neoforge"))
     sourceSets["main"].java.setSrcDirs(sourceSets["main"].java.srcDirs.filter { !"${it}".contains("stonecutter") })
+    // Gross hack.
+    afterEvaluate {
+        sourceSets["main"].java.setSrcDirs(sourceSets["main"].java.srcDirs.filter { !"${it}".contains("stonecutter") })
+    }
 }
 // Migration helper end.
 

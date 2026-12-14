@@ -221,7 +221,7 @@ final class AccountEntry extends ObjectSelectionList.Entry<AccountEntry> {
             //? if >=26.4 {
             graphics.blitSprite(GuiPipeline.TEXTURED, upTexture, upX, y, 11, 7);
             //?} else {
-            /*graphics.blitSprite(RenderPipelines.TEXTURED, upTexture, upX, y, 11, 7);
+            /*graphics.blitSprite(RenderPipelines.GUI_TEXTURED, upTexture, upX, y, 11, 7);
             *///?}
 
             // Render down widget.

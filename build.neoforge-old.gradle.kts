@@ -76,6 +76,10 @@ sourceSets["main"].java.srcDir(rootDir.resolve("src/_legacy/_shared"))
 sourceSets["main"].java.srcDir(rootDir.resolve("src/_legacy/1.20.1/root"))
 sourceSets["main"].java.srcDir(rootDir.resolve("src/_legacy/1.20.1/neoforge"))
 sourceSets["main"].java.setSrcDirs(sourceSets["main"].java.srcDirs.filter { !"${it}".contains("stonecutter") })
+// Gross hack.
+afterEvaluate {
+    sourceSets["main"].java.setSrcDirs(sourceSets["main"].java.srcDirs.filter { !"${it}".contains("stonecutter") })
+}
 
 legacyForge {
     // Minecraft and NeoForge.

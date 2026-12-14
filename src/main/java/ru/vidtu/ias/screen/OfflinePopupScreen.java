@@ -373,7 +373,7 @@ public final class OfflinePopupScreen extends Screen {
     public void extractBackground(GuiGraphicsExtractor graphics) {
     //?} elif >=26.1 {
     /*public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-    *.///?} else
+    *///?} else
     /*public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {*/
         // Bruh.
         assert this.minecraft != null;
