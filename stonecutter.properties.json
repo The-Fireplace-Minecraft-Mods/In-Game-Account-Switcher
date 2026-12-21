@@ -1,4 +1,18 @@
 {
+  "26.4.1": {
+    "fabric": {
+      "api": "0.170.0+26.4.1",
+      "modmenu": "22.0.0-rc.3"
+    },
+    "forge": {
+      "loader": "26.4.1-68.0.1",
+      "constraints": "[68,69)"
+    },
+    "neoforge": {
+      "loader": "26.4.1.4-beta",
+      "constraints": "[26.4.1-beta,26.4.2)"
+    }
+  },
   "26.4": {
     "fabric": {
       "api": "0.169.4+26.4",
