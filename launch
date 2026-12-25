@@ -31,5 +31,5 @@ fi
 
 # Launch.
 echo "SCRIPT: Launching '${1}'..."
-./gradlew "-Dru.vidtu.ias.single=${1}" "${1}:runClient" && true
+./gradlew "-Dru.vidtu.ias.single=${1}" -Pru.vidtu.ias.debug=true "${1}:runClient" && true
 echo "SCRIPT: Launching '${1}' exited with code ${?}."
