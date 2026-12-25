@@ -136,10 +136,29 @@ minecraft {
 
 // Repositories for dependencies.
 repositories {
-    mavenCentral()
-    maven(fg.forgeMaven) // Forge.
-    maven(fg.minecraftLibsMaven) // Minecraft Libraries.
-    minecraft.mavenizer(this) // Minecraft.
+    // This comes first and does some ForgeGradle hacks.
+    minecraft.mavenizer(this) // Minecraft Mavenizer.
+
+    // Declare actual repositories.
+    maven("https://maven.minecraftforge.net/") { // Minecraft Forge. (aka Forge)
+        content {
+            includeGroupAndSubgroups("net.minecraftforge")
+            includeGroupAndSubgroups("cpw.mods") // FML. (by cpw)
+            includeGroupAndSubgroups("net.jodah") // TypeTools. (by jhalterman, forked)
+            includeGroupAndSubgroups("org.spongepowered") // Mixin.
+        }
+    }
+    maven("https://libraries.minecraft.net/") { // Mojang.
+        content {
+            includeGroupAndSubgroups("com.mojang")
+            includeGroupAndSubgroups("oshi-project") // Mojang-only artifact.
+            includeGroupAndSubgroups("at.yawk.lz4") // Mojang-patched builds probably to fix some vulnerability.
+            includeGroupAndSubgroups("net.java.dev.jna") // Mojang-patched builds probably to fix some vulnerability.
+            includeGroupAndSubgroups("org.lwjgl") // Mojang-patched builds for the "minecraft2shell" vulnerability.
+        }
+    }
+    maven("https://maven-central.storage-download.googleapis.com/maven2/") // Maven Central. (Mirror)
+    mavenCentral() // Maven Central. (Main)
 }
 
 // Dependencies.

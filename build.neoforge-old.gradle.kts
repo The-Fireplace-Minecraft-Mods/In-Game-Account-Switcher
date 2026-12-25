@@ -128,9 +128,36 @@ mixin {
 
 // Repositories for dependencies.
 repositories {
-    mavenCentral()
-    maven("https://maven.neoforged.net/releases/") // NeoForge.
-    maven("https://maven.minecraftforge.net/") // Forge.
+    // By default, Legacy ModDevGradle adds:
+    // 1. Local repos. (we don't care much them, they are local, useful)
+    // 2. "Mojang Meta" repo pointing to "maven.neoforged.net/minecraft-dependencies". (we reconfigure it to use only some artifacts)
+    // 3. "Mojang Minecraft Libraries" repo pointing to "libraries.minecraft.net". (we reconfigure it to use only some artifacts)
+    // 4. "NeoForged Releases" repo pointing to "maven.neoforged.net/releases". (we reconfigure it to use only some artifacts)
+    // 5. "MinecraftForge" repo pointing to "maven.minecraftforge.net". (we remove it to use NeoForge)
+    named("Mojang Meta") { // RECONFIGURE: NeoForge Minecraft Meta.
+        content {
+            includeGroupAndSubgroups("net.neoforged.minecraft-dependencies")
+        }
+    }
+    named("Mojang Minecraft Libraries") { // RECONFIGURE: Mojang.
+        content {
+            includeGroupAndSubgroups("com.mojang")
+        }
+    }
+    named("NeoForged Releases") { // RECONFIGURE: NeoForged. (aka NeoForge)
+        content {
+            includeGroupAndSubgroups("net.neoforged")
+            includeGroupAndSubgroups("cpw.mods") // FML. (by cpw)
+            includeGroupAndSubgroups("de.oceanlabs.mcp") // MCP.
+            includeGroupAndSubgroups("net.minecraftforge") // Minecraft Forge. (aka Forge)
+            includeGroupAndSubgroups("org.spongepowered") // Mixin.
+        }
+    }
+    remove(getByName("MinecraftForge")) // REMOVE: Minecraft Forge. (aka Forge)
+
+    // Declare actual repositories.
+    maven("https://maven-central.storage-download.googleapis.com/maven2/") // Maven Central. (Mirror)
+    mavenCentral() // Maven Central. (Main)
 }
 
 // Dependencies.

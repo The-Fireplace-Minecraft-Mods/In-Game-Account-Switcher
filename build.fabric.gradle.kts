@@ -127,12 +127,35 @@ tasks.withType<RunGameTask> {
 
 // Repositories for dependencies.
 repositories {
-    mavenCentral()
-    maven("https://maven.fabricmc.net/") // Fabric.
-    maven("https://maven.terraformersmc.com/releases/") // ModMenu.
-    if (mcp eq "1.20.4") { // Fix for ModMenu not providing Text Placeholder API.
-        maven("https://maven.nucleoid.xyz/") // ModMenu. (Text Placeholder API)
+    // By default, Loom adds:
+    // 1. Local repos. (we don't touch them)
+    // 2. "Fabric" repo pointing to "maven.fabricmc.net". (we reconfigure it to use only some artifacts)
+    // 3. "Mojang" repo pointing to "libraries.minecraft.net". (we reconfigure it to use only some artifacts)
+    // 4. "MavenRepo" repo pointing to Maven central, we remove it to add it in the end later.
+    named("Fabric") { // RECONFIGURE: FabricMC. (aka Fabric)
+        content {
+            includeGroupAndSubgroups("net.fabricmc")
+        }
     }
+    named("Mojang") { // RECONFIGURE: Mojang.
+        content {
+            includeGroupAndSubgroups("com.mojang")
+            includeGroupAndSubgroups("oshi-project") // Mojang-only artifact.
+            includeGroupAndSubgroups("at.yawk.lz4") // Mojang-patched builds probably to fix some vulnerability.
+            includeGroupAndSubgroups("net.java.dev.jna") // Mojang-patched builds probably to fix some vulnerability.
+            includeGroupAndSubgroups("org.lwjgl") // Mojang-patched builds for the "minecraft2shell" vulnerability.
+        }
+    }
+    remove(getByName("MavenRepo")) // REMOVE: Maven Central. (Main)
+
+    // Declare actual repositories.
+    maven("https://maven.terraformersmc.com/releases/") { // ModMenu.
+        content {
+            includeGroupAndSubgroups("com.terraformersmc")
+        }
+    }
+    maven("https://maven-central.storage-download.googleapis.com/maven2/") // Maven Central. (Mirror)
+    mavenCentral() // Maven Central. (Main)
 }
 
 // Dependencies.
@@ -178,10 +201,18 @@ dependencies {
     // compilation of an optional ModMenu compatibility class (HModMenu.java) and launching the game.
     // Just prefix the ModMenu version with '$' to make it compile-only.
     if (modmenu.startsWith('$')) {
-        modCompileOnly("com.terraformersmc:modmenu:${modmenu.substring(1)}")
+        modCompileOnly("com.terraformersmc:modmenu:${modmenu.substring(1)}") {
+            // ModMenu on 1.20.4 specifically loves to bring TextPlaceholderAPI, which we don't want.
+            // On all versions we'd prefer our (newer) Fabric API dependencies, which aren't needed at compile time.
+            isTransitive = false
+        }
     } else {
         val fabricKeyApiName = if (mcp >= "26.1.2") "mapping" else "binding"
-        modImplementation("com.terraformersmc:modmenu:${modmenu}")
+        modImplementation("com.terraformersmc:modmenu:${modmenu}") {
+            // ModMenu on 1.20.4 specifically loves to bring TextPlaceholderAPI, which we don't want.
+            // On all versions we'd prefer our (newer) Fabric API dependencies, which are provided below. (and above)
+            isTransitive = false
+        }
         modImplementation(fabricApi.module("fabric-key-${fabricKeyApiName}-api-v1", fapi)) // ModMenu dependency. (NOTE: <=1.21.11 script uses "binding", not "mapping")
         if (mcp eq "1.21.10") {
             modImplementation(fabricApi.module("fabric-resource-loader-v0", fapi)) // ModMenu dependency.
